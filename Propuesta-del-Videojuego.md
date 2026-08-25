@@ -1,4 +1,4 @@
-# Introducción
+## Introducción
 El proyecto es un videojuego de terror, inspirado en la atmósfera y las mecánicas de interacción de novelas visuales como Corpse Party, con mecánicas de exploración en una perspectiva aérea (top-down). El jugador se sumerge en una experiencia de exploración narrativa donde el entorno escolar —la Escuela Técnica N° 35— se transforma en el escenario de sucesos inexplicables, especialmente al cambiar la jornada académica al turno noche. El núcleo de la jugabilidad reside en la exploración del entorno, la resolución de misterios y la toma de decisiones críticas a través de un sistema de diálogos interactivos que impactarán directamente en el desarrollo y desenlace de la historia.
 La historia comienza con el jugador, un estudiante de la institución, que es repentinamente asignado al turno noche. Al ingresar al edificio en este horario inusual, la escuela ya no se siente como el entorno conocido y cotidiano; los pasillos se vuelven laberínticos, la iluminación es escasa y una sensación de opresión constante domina el ambiente. El objetivo principal es descubrir qué secretos oculta la escuela durante la noche y encontrar la forma de salir antes de quedar atrapado para siempre en una dimensión de la que otros no lograron escapar. A través de la interacción con otros estudiantes atrapados (NPCs) y la recolección de pistas, el jugador deberá desentrañar la historia oculta de la institución, tomando decisiones que determinarán si logrará sobrevivir o si se quedará encerrado.
 Objetivo
@@ -11,10 +11,10 @@ A través de esta experiencia, se busca profundizar en el uso de herramientas es
   https://www.youtube.com/watch?v=jXsrOVYQxc8
 
 
-#1.2 Alcance del Proyecto
+## 1.2 Alcance del Proyecto
 El proyecto tiene como alcance el desarrollo de un videojuego de terror psicológico en 2D, con perspectiva top-down, para un solo jugador. Se llevará a cabo íntegramente en Java, utilizando el framework LibGDX y el módulo Scene2D para la gestión de interfaces. El desarrollo se organiza en dos niveles de complejidad para garantizar el cumplimiento de los plazos:
 
-#1.2.1 Alcance mínimo 
+## 1.2.1 Alcance mínimo 
 
 
 
@@ -30,7 +30,7 @@ Identificación del guardado: Se usará un número único para identificar la pa
 Ubicación en el mapa: Para que el personaje reaparezca exactamente en el último checkpoint que tocó, la base de datos guardará su posición exacta en el mapa mediante dos números (las coordenadas X e Y).
 Progreso de la partida: Se guardará un número que represente el nivel o la pantalla en la que se quedó, y otro número para acumular la cantidad de pistas encontradas que juntó hasta ese momento.
 
-#1.2.2 Alcance Deseable
+## 1.2.2 Alcance Deseable
 
 Una vez consolidada la versión base, se prevé la incorporación de las siguientes funcionalidades para incrementar la profundidad del juego:
 Ampliación del Mapa: Incorporación de entornos adicionales como el laboratorio de
@@ -49,7 +49,7 @@ Evolución de la Atmósfera Visual y Sonora: Implementación de efectos que ambi
 ○ Guardar Ajustes del Menú: Se guardará la configuración técnica que elija el jugador, como el nivel de volumen del juego (música y sonidos) y si prefiere jugar en pantalla completa o en modo ventana. Así, el juego recordará sus preferencias cada vez que se inicie.
 ○ Guardar Logros o Desbloqueos Simples: Se agregará la capacidad de recordar si el jugador ya realizó una acción clave e irreversible en el mapa, como haber derrotado a un jefe, haber abierto una puerta con llave o haber desbloqueado una habilidad especial. El alcance deseable proporciona una experiencia rica y variada con múltiples salas y diversos elementos de juego.
 
-#1.3  Temas a investigar 
+## 1.3  Temas a investigar 
 
 ● LibGDX: Investigar cómo utilizar el framework LibGDX para desarrollar el juego. Esto
 incluye entender su arquitectura, las herramientas que proporciona para la creación de
@@ -93,14 +93,14 @@ texto simple, se utilizará una base de datos para organizar la información de 
 
 
 
-#2. DESCRIPCIÓN DE LA PROPUESTA
+## 2. DESCRIPCIÓN DE LA PROPUESTA
 
 La experiencia de juego se desarrolla de forma cronológica y lineal a través de una noche atrapados en la institución. La partida inicia inmediatamente después de que el protagonista elegido ingresa a las instalaciones de la Escuela Técnica N° 35 en el inusual turno noche, las puertas de la entrada principal se sellan de forma sobrenatural y el jugador toma el control en el Hall Central (Patio Interno). En esta primera zona, el objetivo es familiarizarse con los controles básicos de movimiento y examinar los primeros objetos interactivos para notar que el espacio escolar ha sido alterado. El silencio absoluto se interrumpe al interactuar con el primer NPC: un compañero de clase aterrorizado que actúa como punto de partida narrativo, revelando que la escuela está atrapada en un bucle temporal y que la única forma de escapar es encontrar la Llave Maestra que custodia el sector.
 Una vez obtenida la información inicial, el jugador se ve forzado a explorar el Patio Externo en busca de pistas. En esta transición, el entorno se vuelve más hostil; el mapa mostrará escombros y caminos bloqueados que obligarán al usuario a buscar rutas alternativas. En el Patio Externo, el personaje interactúa con elementos del escenario como notas escolares rotas esparcidas por el suelo, que funcionan como el inventario local de pistas. Aquí se encuentra el segundo NPC (un espectro o un estudiante rezagado) que pondrá a prueba la perspicacia del jugador mediante el sistema de diálogos de Scene2D. Este personaje entregará un fragmento de diario que detalla el patrón para resolver el acertijo del Hall, pero también intentará confundirlo con pistas falsas si el jugador no analiza críticamente el texto.
 Finalmente, tras haber recolectado las pistas clave y resolver el misterio ambiental de los pasillos, el jugador descubrirá la ubicación de la Llave Maestra de la Escuela oculta en un lugar específico del Hall que antes se encontraba sellado. Al recoger la llave, se activa un evento lógico global (trigger) que cambia la música ambiental a una melodía de máxima tensión y activa un evento de persecución o urgencia psicológica. El jugador deberá guiar al personaje de regreso a la puerta de la entrada principal en el Hall Central. Al interactuar con la puerta poseyendo la llave en el inventario, se ejecuta la secuencia de cierre: un cuadro de texto final describe la huida hacia el exterior mientras la pantalla se funde a negro, consolidando la Condición de Victoria y desplegando los créditos del juego.
 
 
-#2.1 Controles del Juego
+## 2.1 Controles del Juego
 
 ● Movimiento: Teclas de flechas (↑, ↓, ←, →) o WASD para el desplazamiento del personaje
 en el entorno escolar 2D.
@@ -116,7 +116,7 @@ de la partida.
 estado actual de la investigación.
 
 
-#2.2 Mecánicas de Juego
+## 2.2 Mecánicas de Juego
 
 
 ● Exploración de Entorno: El jugador recorre libremente las instalaciones escolares,
@@ -139,7 +139,7 @@ en favor de la resolución de misterios y la tensión ambiental.
 
 
 
-#2.3 Reglas y Objetivos
+## 2.3 Reglas y Objetivos
 
 Objetivo del Juego: El objetivo central consiste en la reconstrucción del expediente del caso
 mediante la exploración exhaustiva de las instalaciones de la Escuela Técnica N° 35. El jugador
@@ -167,7 +167,7 @@ Flujo del Desarrollo: Este enfoque garantiza que el flujo del juego sea totalmen
 
 
 
-#2.4 Personajes y Elementos
+## 2.4 Personajes y Elementos
 
 Personajes Jugables: El jugador podrá elegir entre 2 personajes al inicio de la partida.
 
@@ -181,14 +181,14 @@ Personajes No Jugables (NPCs):
 Aliados: Estudiantes encerrados que asisten al jugador proporcionando pistas reales.
 Enemigos: Entidades que no dañan físicamente en el alcance mínimo, pero que pueden confundir entregando pistas falsas.
 
-#2.5 Tácticas de Trabajo
+## 2.5 Tácticas de Trabajo
 
 
 División de Tareas entre Integrantes:
 Galo Del Vacchio: Responsable principal del diseño lógico de la arquitectura del juego en LibGDX. Se encargará de la programación del motor de movimiento top-down, la implementación de colisiones, el diseño de mapas en Tiled y la codificación de los eventos dinámicos y triggers de exploración en el escenario de la Escuela Técnica N.º 35.
 Mateo Maccarrone: Responsable principal de las interfaces de usuario y persistencia de datos. Se encargará del desarrollo de la UI del sistema de novela visual utilizando el módulo Scene2D (cuadros de diálogos, decisiones y menús), junto con el diseño, normalización y programación del sistema de guardado de partidas y checkpoints en la base de datos local SQLite mediante JDBC.
 Organización y Seguimiento de Tareas: Para la gestión, asignación y seguimiento del proyecto, el equipo utilizará la herramienta GitHub Projects mediante un Tablero Kanban digital. Esto nos permite dividir el trabajo en columnas según el estado de cada tarea (como Pendiente, En Proceso o Terminado). Así, cuando subamos los cambios de código al repositorio mediante los commits, podemos actualizar el tablero para saber exactamente qué está haciendo cada uno y qué falta terminar para llegar bien con las entregas. 
-#2.6 Planificación por Etapas de Desarrollo
+## 2.6 Planificación por Etapas de Desarrollo
 
 Prototipo inicial:
 Configuración del entorno en IntelliJ IDEA con Gradle y el ciclo de vida de LibGDX.
@@ -217,7 +217,7 @@ Ajustes visuales de menús de opciones y refinamiento de animaciones mediante sp
 
 Ejecución de pruebas de consistencia (debugging) en las colisiones y la persistencia de datos.
 
-#2.7 Vista y aspecto gráfico
+## 2.7 Vista y aspecto gráfico
 
 El juego utilizará una vista cenital (top-down view) en 2D. Esta elección técnica tiene como
 objetivo facilitar la navegación por el entorno de la escuela y la interacción con los elementos del
@@ -238,7 +238,7 @@ de creación.
 Figura 3. Imagen del juego Corpse Party
 
 
-#3. APORTES
+## 3. APORTES
 
 El desarrollo del proyecto aportará varias características y mejoras que lo diferenciarán significativamente de juegos similares como Corpse Party. A continuación, se enumeran las principales aportaciones que hacen de este proyecto un juego único y especial:
 Mecánicas de Juego
