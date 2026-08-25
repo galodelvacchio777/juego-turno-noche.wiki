@@ -1,4 +1,4 @@
-#1Introducción
+# Introducción
 El proyecto es un videojuego de terror, inspirado en la atmósfera y las mecánicas de interacción de novelas visuales como Corpse Party, con mecánicas de exploración en una perspectiva aérea (top-down). El jugador se sumerge en una experiencia de exploración narrativa donde el entorno escolar —la Escuela Técnica N° 35— se transforma en el escenario de sucesos inexplicables, especialmente al cambiar la jornada académica al turno noche. El núcleo de la jugabilidad reside en la exploración del entorno, la resolución de misterios y la toma de decisiones críticas a través de un sistema de diálogos interactivos que impactarán directamente en el desarrollo y desenlace de la historia.
 La historia comienza con el jugador, un estudiante de la institución, que es repentinamente asignado al turno noche. Al ingresar al edificio en este horario inusual, la escuela ya no se siente como el entorno conocido y cotidiano; los pasillos se vuelven laberínticos, la iluminación es escasa y una sensación de opresión constante domina el ambiente. El objetivo principal es descubrir qué secretos oculta la escuela durante la noche y encontrar la forma de salir antes de quedar atrapado para siempre en una dimensión de la que otros no lograron escapar. A través de la interacción con otros estudiantes atrapados (NPCs) y la recolección de pistas, el jugador deberá desentrañar la historia oculta de la institución, tomando decisiones que determinarán si logrará sobrevivir o si se quedará encerrado.
 Objetivo
@@ -6,8 +6,8 @@ El objetivo del trabajo es desarrollar un videojuego 2D para PC de tipo Single P
 Este videojuego será programado íntegramente en Java, utilizando la versión 8 update 241, e integrará el framework LibGDX en su versión 1.12.1. El propósito principal del proyecto es fortalecer las habilidades de investigación y el aprendizaje autónomo, aplicando de forma transversal los conocimientos de programación, eventos lógicos y la persistencia de datos adquiridos durante el año escolar para llevar a cabo el desarrollo completo de un software de entretenimiento.
 A través de esta experiencia, se busca profundizar en el uso de herramientas específicas como Scene2D para la gestión de interfaces de diálogo, Tiled para el renderizado de los mapas del colegio, y el motor relacional SQLite para la administración de la persistencia de datos local. La integración con la base de datos se implementará mediante la API JDBC (Java Database Connectivity), aplicando el lenguaje de consultas estructuradas (SQL) para automatizar el guardado y la carga de partidas a través de un sistema de checkpoints funcionales, el inventario del jugador y el progreso de los hitos narrativos. Es importante destacar que esta base de datos funcionará de forma completamente local y embebida dentro de la aplicación del juego; es decir, no requerirá conexión a internet, instalación de software de terceros ni conexión a un servidor externo. 
 
-
-Figura 1. Imagen del juego Corpse Party    Resumen del juego Corpse Party: 
+![Figura 1 - Imagen del juego Corpse Party ](https://www.image2url.com/r2/default/images/1787685510222-da050234-d106-4975-a79d-996452cf87b9.png)
+   Resumen del juego Corpse Party: 
   https://www.youtube.com/watch?v=jXsrOVYQxc8
 
 
