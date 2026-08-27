@@ -55,10 +55,11 @@ novela visual y toma de decisiones.
 * **Software Tiled:** Explorar el uso del software Tiled para construir los diferentes sectores y pasillos interactivos de la institución escolar, utilizando capas de tilesets y objetos lógicos del juego. Esto incluye cómo integrar y renderizar de forma nativa estos mapas ortográficos dentro de LibGDX.
 * **Planeamiento de Mapas Escolares:** Estudiar herramientas de diseño o diagramación estructural que nos permitan planificar la distribución lógica de las aulas, oficinas y pasillos de la escuela, definiendo las conexiones lógicas, llaves requeridas y nudos narrativos que restringen el paso entre sectores.
 
-                                   **Assets para su Utilización en el Proyecto**
+**Assets para su Utilización en el Proyecto**
 * **Gráficos y Sprites:** Investigar recursos y técnicas para crear o adquirir sprites en perspectiva top-down 2D y tilesets de ambientación tétrica que se adapten al estilo visual y a la atmósfera de misterio del juego.
 * **Animaciones:** Aprender a crear y gestionar las hojas de sprites (spritesheets) para las animaciones de movimiento de los personajes al explorar el entorno escolar.
-                                  **Música y Efectos Sonoros**
+
+**Música y Efectos Sonoros**
 * **Bancos de Sonido:** Identificar recursos digitales donde se puedan obtener piezas musicales de suspenso y efectos sonoros ambientales (pasos, puertas abriéndose, ruidos extraños) libres de derechos o con las licencias adecuadas para construir la tensión psicológica.
 * **Integración de Sonido en LibGDX:** Investigar cómo incorporar, reproducir en bucle y manejar el volumen de la música de fondo y los efectos sonoros en tiempo real dentro del juego usando las herramientas nativas de LibGDX.
 
@@ -125,9 +126,7 @@ Los dos personajes se desenvolverán dentro del mismo mapa base. Esto significa 
  
 <img width="462" height="269" alt="Captura de pantalla 2026-08-26 213909" src="https://github.com/user-attachments/assets/3b47f2e3-b2b0-4cf4-8248-188560d16f44" />
   
-     Figura 2 Personajes 
-     Imagenes hechas con IA (Gemini)
-
+     Figura 2 Personajes Imagenes hechas con IA (Gemini)
 
 **Pantalla de Selección y Trasfondo Histórico:** Antes de iniciar el juego, la interfaz mostrará a ambos personajes junto a una descripción textual exclusiva para cada uno. Estas biografías detallan trasfondos distintos y motivos particulares de por qué están ahí. Esta es la única sección del juego donde se diferencian sus narrativas, sirviendo para ambientar al jugador y darle contexto a su elección. Cabe destacar que, una vez iniciada la partida, ambos personajes compartirán el mismo mapa base, la misma lógica general de juego, los mismos ítems clave y el mismo desarrollo de la trama principal para garantizar la viabilidad y consistencia del código del proyecto. 
 
