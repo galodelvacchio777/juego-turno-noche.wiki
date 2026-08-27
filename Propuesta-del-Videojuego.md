@@ -1,23 +1,24 @@
-# PROPUESTA VIDEOJUEGO TURNO NOCHE
+# **PROPUESTA VIDEOJUEGO TURNO NOCHE**
 
-## 1. INTRODUCCIÓN
+## **1. INTRODUCCIÓN**
 El proyecto es un videojuego de terror, inspirado en la atmósfera y las mecánicas de interacción de novelas visuales como Corpse Party, con mecánicas de exploración en una perspectiva aérea (top-down). El jugador se sumerge en una experiencia de exploración narrativa donde el entorno escolar —la Escuela Técnica N° 35— se transforma en el escenario de sucesos inexplicables, especialmente al cambiar la jornada académica al turno noche. El núcleo de la jugabilidad reside en la exploración del entorno, la resolución de misterios y la toma de decisiones críticas a través de un sistema de diálogos interactivos que impactarán directamente en el desarrollo y desenlace de la historia.
 La historia comienza con el jugador, un estudiante de la institución, que es repentinamente asignado al turno noche. Al ingresar al edificio en este horario inusual, la escuela ya no se siente como el entorno conocido y cotidiano; los pasillos se vuelven laberínticos, la iluminación es escasa y una sensación de opresión constante domina el ambiente. El objetivo principal es descubrir qué secretos oculta la escuela durante la noche y encontrar la forma de salir antes de quedar atrapado para siempre en una dimensión de la que otros no lograron escapar. A través de la interacción con otros estudiantes atrapados (NPCs) y la recolección de pistas, el jugador deberá desentrañar la historia oculta de la institución, tomando decisiones que determinarán si logrará sobrevivir o si se quedará encerrado.
 
-### 1.1 Objetivo
+### **1.1 Objetivo**
 El objetivo del trabajo es desarrollar un videojuego 2D para PC de tipo Single Player (un solo jugador), enfocado en la exploración y la narrativa interactiva de terror, ambientado en el edificio de la Escuela Técnica N° 35. El proyecto está inspirado en el estilo de diálogos y toma de decisiones de juegos tipo Corpse Party, con mecánicas de exploración en una perspectiva aérea (top-down).
 Este videojuego será programado íntegramente en Java, utilizando la versión 8 update 241, e integrará el framework LibGDX en su versión 1.12.1. El propósito principal del proyecto es fortalecer las habilidades de investigación y el aprendizaje autónomo, aplicando de forma transversal los conocimientos de programación, eventos lógicos y la persistencia de datos adquiridos durante el año escolar para llevar a cabo el desarrollo completo de un software de entretenimiento.
 A través de esta experiencia, se busca profundizar en el uso de herramientas específicas como Scene2D para la gestión de interfaces de diálogo, Tiled para el renderizado de los mapas del colegio, y el motor relacional SQLite para la administración de la persistencia de datos local. La integración con la base de datos se implementará mediante la API JDBC (Java Database Connectivity), aplicando el lenguaje de consultas estructuradas (SQL) para automatizar el guardado y la carga de partidas a través de un sistema de checkpoints funcionales, el inventario del jugador y el progreso de los hitos narrativos. Es importante destacar que esta base de datos funcionará de forma completamente local y embebida dentro de la aplicación del juego; es decir, no requerirá conexión a internet, instalación de software de terceros ni conexión a un servidor externo. 
 
 ![Figura 1 - Imagen del juego Corpse Party ](https://www.image2url.com/r2/default/images/1787685510222-da050234-d106-4975-a79d-996452cf87b9.png)
-   Resumen del juego Corpse Party: 
+  
+  Resumen del juego Corpse Party: 
   https://www.youtube.com/watch?v=jXsrOVYQxc8
 
 
-### 1.2 Alcance del Proyecto
+### **1.2 Alcance del Proyecto**
 El proyecto tiene como alcance el desarrollo de un videojuego de terror psicológico en 2D, con perspectiva top-down, para un solo jugador. Se llevará a cabo íntegramente en Java, utilizando el framework LibGDX y el módulo Scene2D para la gestión de interfaces. El desarrollo se organiza en dos niveles de complejidad para garantizar el cumplimiento de los plazos:
 
-### 1.2.1 Alcance mínimo 
+### **1.2.1 Alcance mínimo** 
 Este alcance mínimo garantiza que el jugador tenga una experiencia básica pero completa de exploración narrativa. Se define mediante los siguientes elementos jugables y técnicos:
 * **Entorno y Mapas:** Creación de un entorno explorable básico compuesto por dos áreas principales: el hall (patio interno) y el patio externo.
 * **Sistema de Diálogos:** Implementación de un sistema de diálogos funcional y lineal (sin opciones de respuesta ramificadas).
@@ -30,7 +31,7 @@ Este alcance mínimo garantiza que el jugador tenga una experiencia básica pero
 * **Ubicación en el mapa:** Para que el personaje reaparezca exactamente en el último checkpoint que tocó, la base de datos guardará su posición exacta en el mapa mediante dos números (las coordenadas X e Y).
 * **Progreso de la partida:** Se guardará un número que represente el nivel o la pantalla en la que se quedó, y otro número para acumular la cantidad de pistas encontradas que juntó hasta ese momento.
 
-### 1.2.2 Alcance Deseable
+### **1.2.2 Alcance Deseable**
 
 Una vez consolidada la versión base, se prevé la incorporación de las siguientes funcionalidades para incrementar la profundidad del juego:
 * **Ampliación del Mapa:** Incorporación de entornos adicionales como el laboratorio de computación y el patio de educación física, buscando ampliar el espacio de exploración.
@@ -45,7 +46,7 @@ Una vez consolidada la versión base, se prevé la incorporación de las siguien
 * **Guardar Ajustes del Menú:** Se guardará la configuración técnica que elija el jugador, como el nivel de volumen del juego (música y sonidos) y si prefiere jugar en pantalla completa o en modo ventana. Así, el juego recordará sus preferencias cada vez que se inicie.
 * **Guardar Logros o Desbloqueos Simples:** Se agregará la capacidad de recordar si el jugador ya realizó una acción clave e irreversible en el mapa, como haber derrotado a un jefe, haber abierto una puerta con llave o haber desbloqueado una habilidad especial. El alcance deseable proporciona una experiencia rica y variada con múltiples salas y diversos elementos de juego.
 
-### 1.3  Temas a investigar 
+### **1.3  Temas a investigar** 
 
 * **LibGDX:** Investigar cómo utilizar el framework LibGDX para desarrollar el juego. Esto incluye entender su arquitectura, las herramientas que proporciona para la creación de gráficos 2D, manejo de eventos y el ciclo de vida de la aplicación.
 * **Módulo Scene2D (LibGDX):** Investigar el uso de Scene2D para la estructuración y diseño de interfaces de usuario complejas, enfocándose en la creación de las cajas de texto dinámicas, retratos de personajes y menús interactivos requeridos para el sistema de
@@ -71,7 +72,7 @@ Para que el jugador no pierda su progreso al cerrar el juego, se investigará c�
 
 
 
-## 2. DESCRIPCIÓN DE LA PROPUESTA
+## **2. DESCRIPCIÓN DE LA PROPUESTA**
 
 La experiencia de juego se desarrolla de forma cronológica y lineal a través de una noche atrapados en la institución. La partida inicia inmediatamente después de que el protagonista elegido ingresa a las instalaciones de la Escuela Técnica N° 35 en el inusual turno noche, las puertas de la entrada principal se sellan de forma sobrenatural y el jugador toma el control en el Hall Central (Patio Interno). En esta primera zona, el objetivo es familiarizarse con los controles básicos de movimiento y examinar los primeros objetos interactivos para notar que el espacio escolar ha sido alterado. El silencio absoluto se interrumpe al interactuar con el primer NPC: un compañero de clase aterrorizado que actúa como punto de partida narrativo, revelando que la escuela está atrapada en un bucle temporal y que la única forma de escapar es encontrar la Llave Maestra que custodia el sector.
 
@@ -80,7 +81,7 @@ Una vez obtenida la información inicial, el jugador se ve forzado a explorar el
 Finalmente, tras haber recolectado las pistas clave y resolver el misterio ambiental de los pasillos, el jugador descubrirá la ubicación de la Llave Maestra de la Escuela oculta en un lugar específico del Hall que antes se encontraba sellado. Al recoger la llave, se activa un evento lógico global (trigger) que cambia la música ambiental a una melodía de máxima tensión y activa un evento de persecución o urgencia psicológica. El jugador deberá guiar al personaje de regreso a la puerta de la entrada principal en el Hall Central. Al interactuar con la puerta poseyendo la llave en el inventario, se ejecuta la secuencia de cierre: un cuadro de texto final describe la huida hacia el exterior mientras la pantalla se funde a negro, consolidando la Condición de Victoria y desplegando los créditos del juego.
 
 
-### 2.1 Controles del Juego
+### **2.1 Controles del Juego**
 
 * **Movimiento:** Teclas de flechas (↑, ↓, ←, →) o WASD para el desplazamiento del personaje en el entorno escolar 2D.
 * **Interacción:** Tecla "E" para examinar objetos del escenario, abrir puertas o recoger pistas clave para la investigación.
@@ -90,7 +91,7 @@ Finalmente, tras haber recolectado las pistas clave y resolver el misterio ambie
 * **Acceso a Inventario/Notas:** Tecla "TAB" para consultar el registro de pistas obtenidas o el estado actual de la investigación.
 
 
-### 2.2 Mecánicas de Juego
+### **2.2 Mecánicas de Juego**
 
 
 * **Exploración de Entorno:** El jugador recorre libremente las instalaciones escolares, interactuando con elementos del escenario (mapas ortográficos) para descubrir áreas ocultas y avanzar en la trama.
@@ -102,7 +103,7 @@ Finalmente, tras haber recolectado las pistas clave y resolver el misterio ambie
 
 
 
-### 2.3 Reglas y Objetivos
+### **2.3 Reglas y Objetivos**
 
 **Objetivo del Juego:** El objetivo central consiste en la reconstrucción del expediente del caso mediante la exploración exhaustiva de las instalaciones de la Escuela Técnica N° 35. El jugador debe recolectar la totalidad de los fragmentos de información, testimonios y objetos ocultos en el entorno para desvelar la verdad detrás de los eventos sobrenaturales que afectan a la institución.
 
@@ -117,11 +118,16 @@ Los dos personajes se desenvolverán dentro del mismo mapa base. Esto significa 
 
 
 
-### 2.4 Personajes y Elementos
+### **2.4 Personajes y Elementos**
 
 **Personajes Jugables:** El jugador podrá elegir entre 2 personajes al inicio de la partida.
 
  
+<img width="462" height="269" alt="Captura de pantalla 2026-08-26 213909" src="https://github.com/user-attachments/assets/3b47f2e3-b2b0-4cf4-8248-188560d16f44" />
+  
+     Figura 2 Personajes 
+     Imagenes hechas con IA (Gemini)
+
 
 **Pantalla de Selección y Trasfondo Histórico:** Antes de iniciar el juego, la interfaz mostrará a ambos personajes junto a una descripción textual exclusiva para cada uno. Estas biografías detallan trasfondos distintos y motivos particulares de por qué están ahí. Esta es la única sección del juego donde se diferencian sus narrativas, sirviendo para ambientar al jugador y darle contexto a su elección. Cabe destacar que, una vez iniciada la partida, ambos personajes compartirán el mismo mapa base, la misma lógica general de juego, los mismos ítems clave y el mismo desarrollo de la trama principal para garantizar la viabilidad y consistencia del código del proyecto. 
 
@@ -134,7 +140,7 @@ Unificación en el Gameplay y Diálogos: Una vez seleccionado el personaje, las 
 * **Enemigos:** Entidades que no dañan físicamente en el alcance mínimo, pero que pueden confundir entregando pistas falsas.
 
 
-### 2.5 Tácticas de Trabajo
+### **2.5 Tácticas de Trabajo**
 
 **División de Tareas entre Integrantes:**
 
@@ -144,7 +150,7 @@ Unificación en el Gameplay y Diálogos: Una vez seleccionado el personaje, las 
 **Organización y Seguimiento de Tareas:** Para la gestión, asignación y seguimiento del proyecto, el equipo utilizará la herramienta GitHub Projects mediante un Tablero Kanban digital. Esto nos permite dividir el trabajo en columnas según el estado de cada tarea (como Pendiente, En Proceso o Terminado). Así, cuando subamos los cambios de código al repositorio mediante los commits, podemos actualizar el tablero para saber exactamente qué está haciendo cada uno y qué falta terminar para llegar bien con las entregas. 
 
 
-### 2.6 Planificación por Etapas de Desarrollo
+### **2.6 Planificación por Etapas de Desarrollo**
 
 Prototipo inicial:
 * Configuración del entorno en IntelliJ IDEA con Gradle y el ciclo de vida de LibGDX.
@@ -159,48 +165,46 @@ Exploración:
 * Programación de puertas (triggers de acceso) y objetos interactivos del escenario.
 * Desarrollo de la lógica para la recolección de pistas y el sistema de inventario local.
 Base de datos:
-Integración del motor SQLite mediante la API JDBC para la persistencia local.
-Programación del guardado de progreso narrativo (flags lógicos) y coordenadas (X, Y) del jugador en puntos de control o checkpoints.
-Sincronización del guardado de inventario y la función de carga de partida al reiniciar el juego.
-Es importante destacar que esta base de datos funcionará de forma completamente local y embebida dentro de la aplicación del juego; es decir, no requerirá conexión a internet, instalación de software de terceros ni conexión a un servidor externo. 
+* Integración del motor SQLite mediante la API JDBC para la persistencia local.
+* Programación del guardado de progreso narrativo (flags lógicos) y coordenadas (X, Y) del jugador en puntos de control o checkpoints.
+* Sincronización del guardado de inventario y la función de carga de partida al reiniciar el juego.
+* Es importante destacar que esta base de datos funcionará de forma completamente local y embebida dentro de la aplicación del juego; es decir, no   requerirá conexión a internet, instalación de software de terceros ni conexión a un servidor externo. 
 Desarrollo narrativo:
-Mapeo de la trama, pistas obligatorias y eventos de tensión inspirados en Corpse Party.
-Implementación de la toma de decisiones lógicas desde la interfaz de usuario.
-Consolidación de la condición de victoria (llave final y salida) para la resolución del alcance mínimo.
+* Mapeo de la trama, pistas obligatorias y eventos de tensión inspirados en Corpse Party.
+* Implementación de la toma de decisiones lógicas desde la interfaz de usuario.
+* Consolidación de la condición de victoria (llave final y salida) para la resolución del alcance mínimo.
 Pulido:
-Gestión de audio nativo de LibGDX para música ambiental en bucle y efectos de sonido (pasos, puertas).
-Ajustes visuales de menús de opciones y refinamiento de animaciones mediante spritesheets.
+* Gestión de audio nativo de LibGDX para música ambiental en bucle y efectos de sonido (pasos, puertas).
+* Ajustes visuales de menús de opciones y refinamiento de animaciones mediante spritesheets.
+* Ejecución de pruebas de consistencia (debugging) en las colisiones y la persistencia de datos.
 
-Ejecución de pruebas de consistencia (debugging) en las colisiones y la persistencia de datos.
 
-## 2.7 Vista y aspecto gráfico
+### **2.7 Vista y aspecto gráfico**
 
 El juego utilizará una vista cenital (top-down view) en 2D. Esta elección técnica tiene como
-objetivo facilitar la navegación por el entorno de la escuela y la interacción con los elementos del
-escenario.
-En cuanto al apartado gráfico, el proyecto se desarrollará bajo una estética pixel art, la cual será
-gestionada mediante las herramientas de renderizado integradas en LibGDX. La estructura de los
-niveles se definirá a partir de mapas ortográficos, permitiendo organizar el espacio físico de la
-institución. Para la interfaz de usuario, menús y sistemas de interacción, se empleará el módulo
-Scene2D, buscando una implementación eficiente de los elementos visuales que acompañarán la
-experiencia del usuario.
+objetivo facilitar la navegación por el entorno de la escuela y la interacción con los elementos del escenario.
+En cuanto al apartado gráfico, el proyecto se desarrollará bajo una estética pixel art, la cual será gestionada mediante las herramientas de renderizado integradas en LibGDX. La estructura de los
+niveles se definirá a partir de mapas ortográficos, permitiendo organizar el espacio físico de la institución. Para la interfaz de usuario, menús y sistemas de interacción, se empleará el módulo Scene2D, buscando una implementación eficiente de los elementos visuales que acompañarán la experiencia del usuario.
 Este enfoque técnico busca asegurar un rendimiento óptimo y una estructura organizada que
-permita al equipo de desarrollo escalar las características del juego conforme avance el proceso
-de creación.
+permita al equipo de desarrollo escalar las características del juego conforme avance el proceso de creación.
 
 
+<img width="343" height="220" alt="Captura de pantalla 2026-08-26 214434" src="https://github.com/user-attachments/assets/a1c749f1-4231-4fae-aaaf-a7ee7118f134" />
+
+   Figura 3. Imagen del juego Corpse Party
 
 
-Figura 3. Imagen del juego Corpse Party
-
-
-## 3. APORTES
+## 3. **APORTES**
 
 El desarrollo del proyecto aportará varias características y mejoras que lo diferenciarán significativamente de juegos similares como Corpse Party. A continuación, se enumeran las principales aportaciones que hacen de este proyecto un juego único y especial:
-Mecánicas de Juego
-A diferencia de otros títulos del género survival horror o novelas visuales interactivas, como Corpse Party, donde el progreso suele ser lineal y guiado por eventos preestablecidos sin una gestión activa del entorno, nuestro juego propone una experiencia completamente diferente: la evolución de la partida estará centrada en la resolución interactiva de misterios mediante la deducción y la gestión estratégica de la supervivencia.
-Jugabilidad Basada en Decisiones y Habilidad
-Desde el comienzo del juego, el jugador será desafiado a tomar decisiones conscientes que alterarán ramificaciones completas de la historia y el destino de los personajes, lo que crea una capa más profunda de inmersión y personalización. Los nudos narrativos y la tensión, aunque constantes, no dependerán de mecánicas de combate directo, sino de las capacidades lógicas del jugador. El verdadero avance provendrá de cómo el jugador elige potenciar y gestionar:
-Gestión de Recursos de Supervivencia: administración estratégica de elementos clave recolectados (como herramientas de acceso, llaves específicas u objetos de progresión obligatorios).
-Exploración de Entorno y Deducción: recolección, análisis e interpretación de pistas ocultas dentro de mapas ortográficos para desbloquear nuevas áreas escolares.
-Toma de Decisiones Críticas: elecciones morales y lógicas en la interfaz de diálogos que modificarán el flujo de la historia y los desenlaces lógicos.
+
+**Mecánicas de Juego**
+
+* A diferencia de otros títulos del género survival horror o novelas visuales interactivas, como Corpse Party, donde el progreso suele ser lineal y guiado por eventos preestablecidos sin una gestión activa del entorno, nuestro juego propone una experiencia completamente diferente: la evolución de la partida estará centrada en la resolución interactiva de misterios mediante la deducción y la gestión estratégica de la supervivencia.
+
+**Jugabilidad Basada en Decisiones y Habilidad**
+
+* Desde el comienzo del juego, el jugador será desafiado a tomar decisiones conscientes que alterarán ramificaciones completas de la historia y el destino de los personajes, lo que crea una capa más profunda de inmersión y personalización. Los nudos narrativos y la tensión, aunque constantes, no dependerán de mecánicas de combate directo, sino de las capacidades lógicas del jugador. El verdadero avance provendrá de cómo el jugador elige potenciar y gestionar:
+ * **Gestión de Recursos de Supervivencia:** administración estratégica de elementos clave recolectados (como herramientas de acceso, llaves específicas   u   objetos de progresión obligatorios).
+ * **Exploración de Entorno y Deducción:** recolección, análisis e interpretación de pistas ocultas dentro de mapas ortográficos para desbloquear nuevas  áreas escolares.
+ * **Toma de Decisiones Críticas:** elecciones morales y lógicas en la interfaz de diálogos que modificarán el flujo de la historia y los desenlaces lógicos.
