@@ -126,7 +126,8 @@ Los dos personajes se desenvolverán dentro del mismo mapa base. Esto significa 
  
 <img width="462" height="269" alt="Captura de pantalla 2026-08-26 213909" src="https://github.com/user-attachments/assets/3b47f2e3-b2b0-4cf4-8248-188560d16f44" />
   
-     Figura 2 Personajes Imagenes hechas con IA (Gemini)
+  Figura 2 Personajes 
+  Imagenes hechas con IA (Gemini)
 
 **Pantalla de Selección y Trasfondo Histórico:** Antes de iniciar el juego, la interfaz mostrará a ambos personajes junto a una descripción textual exclusiva para cada uno. Estas biografías detallan trasfondos distintos y motivos particulares de por qué están ahí. Esta es la única sección del juego donde se diferencian sus narrativas, sirviendo para ambientar al jugador y darle contexto a su elección. Cabe destacar que, una vez iniciada la partida, ambos personajes compartirán el mismo mapa base, la misma lógica general de juego, los mismos ítems clave y el mismo desarrollo de la trama principal para garantizar la viabilidad y consistencia del código del proyecto. 
 
