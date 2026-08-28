@@ -69,7 +69,7 @@ novela visual y toma de decisiones.
 * Administración de Tareas mediante Issues: Organización y división del trabajo a través de la creación de Issues dentro de GitHub, donde cada tarjeta tendrá asignados de forma transparente sus responsables, etiquetas de prioridad y descripciones técnicas para garantizar el cumplimiento de los objetivos.
 
 **Base de datos**
-Para que el jugador no pierda su progreso al cerrar el juego, se investigará cómo guardar la información de manera segura en la computadora local. En lugar de usar archivos de texto simple, se utilizará una base de datos para organizar la información de las partidas.
+Para que el jugador no pierda su progreso al cerrar el juego, se investigará cómo guardar la información de manera segura en la computadora local. En lugar de usar archivos de texto simple, se utilizará una base de datos para organizar la información de las partidas. SQLite y JDBC están previstos para la persistencia local de datos y se integrarán formalmente en Gradle en la etapa correspondiente.
 
 
 
@@ -169,6 +169,73 @@ Base de datos:
 * Programación del guardado de progreso narrativo (flags lógicos) y coordenadas (X, Y) del jugador en puntos de control o checkpoints.
 * Sincronización del guardado de inventario y la función de carga de partida al reiniciar el juego.
 * Es importante destacar que esta base de datos funcionará de forma completamente local y embebida dentro de la aplicación del juego; es decir, no   requerirá conexión a internet, instalación de software de terceros ni conexión a un servidor externo. 
+
+Para garantizar que el jugador no pierda su progreso al cerrar el juego, la información de las partidas se gestionará mediante una base de datos relacional local en lugar de archivos de texto simple.
+
+**Nota de integración:** SQLite y el controlador JDBC están previstos para la persistencia local de datos y se integrarán formalmente en el archivo de configuración `build.gradle` durante la etapa correspondiente del desarrollo. La base de datos funcionará de forma completamente local y embebida dentro de la aplicación (no requiere internet ni servidores externos).
+
+#### A. Estructura de Tablas y Datos Almacenados
+
+* **Tabla `Jugador`**
+  * **Propósito:** Almacenar la información general y el estado del personaje en la partida.
+  * **Campos:**
+    * `id_jugador` (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único.
+    * `nombre` (TEXT): Nombre o apodo del jugador.
+    * `vida_actual` (INTEGER): Cantidad de puntos de salud restantes.
+    * `posicion_x` (REAL): Coordenada X del personaje en el mapa al guardar.
+    * `posicion_y` (REAL): Coordenada Y del personaje en el mapa al guardar.
+    * `nivel_actual` (INTEGER): Nivel o pantalla donde se encuentra.
+
+* **Tabla `Partida` (Checkpoints / Progreso)**
+  * **Propósito:** Registrar el estado del progreso narrativo y tiempo de juego.
+  * **Campos:**
+    * `id_partida` (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único de la partida.
+    * `id_jugador` (INTEGER, FOREIGN KEY): Referencia al jugador.
+    * `checkpoint_id` (INTEGER): Último punto de control alcanzado.
+    * `tiempo_jugado` (INTEGER): Tiempo acumulado de juego en segundos.
+    * `fecha_guardado` (TEXT / DATETIME): Estampa de tiempo del último guardado.
+
+* **Tabla `Inventario`**
+  * **Propósito:** Registrar los objetos y pistas recolectados.
+  * **Campos:**
+    * `id_item` (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único del registro.
+    * `id_jugador` (INTEGER, FOREIGN KEY): Referencia al jugador.
+    * `nombre_item` (TEXT): Nombre del objeto (ej. "Llave", "Pista 1").
+    * `cantidad` (INTEGER): Cantidad disponible del objeto.
+
+
+#### B. Operaciones Principales de la Base de Datos (Sentencias SQL)
+
+La integración mediante la API **JDBC** ejecutará las siguientes operaciones principales:
+
+1. **Creación e Inicialización:**
+   * Ejecución de sentencias `CREATE TABLE IF NOT EXISTS` al iniciar el juego si la base de datos local no existe.
+
+2. **Guardar Progreso (Checkpoint / Actualización):**
+   * Actualización de posición, salud y nivel del jugador mediante `INSERT` / `UPDATE`:
+     sql
+     UPDATE Jugador 
+     SET posicion_x = ?, posicion_y = ?, vida_actual = ?, nivel_actual = ? 
+     WHERE id_jugador = ?;
+     
+   * Guardado de objetos e inventario:
+     sql
+     INSERT INTO Inventario (id_jugador, nombre_item, cantidad) 
+     VALUES (?, ?, ?);
+     
+
+3. **Cargar Partida (Lectura de Datos):**
+   * Consulta mediante `SELECT` con `JOIN` para recuperar el estado del personaje, checkpoint y su inventario al reanudar el juego:
+     sql
+     SELECT j.nombre, j.vida_actual, j.posicion_x, j.posicion_y, p.checkpoint_id 
+     FROM Jugador j 
+     INNER JOIN Partida p ON j.id_jugador = p.id_jugador 
+     WHERE j.id_jugador = ?;
+    
+
+4. **Eliminar / Reiniciar Partida:**
+   * Ejecución de sentencias `DELETE` para limpiar los registros de una partida si el jugador decide reiniciar la aventura desde cero.
+
 Desarrollo narrativo:
 * Mapeo de la trama, pistas obligatorias y eventos de tensión inspirados en Corpse Party.
 * Implementación de la toma de decisiones lógicas desde la interfaz de usuario.
