@@ -156,14 +156,17 @@ Prototipo inicial:
 * Configuración del entorno en IntelliJ IDEA con Gradle y el ciclo de vida de LibGDX.
 * Implementación de la cámara ortográfica y lógica de movimiento top-down en 2D.
 * Diseño y carga de un mapa simple (hall/patio) mediante archivos .tmx usando Tiled Map Editor.
+
 Sistema de diálogos:
 * Estructuración de la interfaz gráfica (UI) mediante el módulo Scene2D.
 * Creación de cuadros de texto dinámicos (Tables y Labels) y retratos de personajes.
 * Programación del avance de diálogos por teclado y detección de proximidad para iniciar la interacción con NPCs o elementos del entorno.
+
 Exploración:
 * Implementación de colisiones físicas en las paredes y objetos del colegio técnico.
 * Programación de puertas (triggers de acceso) y objetos interactivos del escenario.
 * Desarrollo de la lógica para la recolección de pistas y el sistema de inventario local.
+
 Base de datos:
 * Integración del motor SQLite mediante la API JDBC para la persistencia local.
 * Programación del guardado de progreso narrativo (flags lógicos) y coordenadas (X, Y) del jugador en puntos de control o checkpoints.
@@ -176,32 +179,32 @@ Para garantizar que el jugador no pierda su progreso al cerrar el juego, la info
 
 #### A. Estructura de Tablas y Datos Almacenados
 
-* **Tabla `Jugador`**
+* **Tabla Jugador**
   * **Propósito:** Almacenar la información general y el estado del personaje en la partida.
   * **Campos:**
-    * `id_jugador` (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único.
-    * `nombre` (TEXT): Nombre o apodo del jugador.
-    * `vida_actual` (INTEGER): Cantidad de puntos de salud restantes.
-    * `posicion_x` (REAL): Coordenada X del personaje en el mapa al guardar.
-    * `posicion_y` (REAL): Coordenada Y del personaje en el mapa al guardar.
-    * `nivel_actual` (INTEGER): Nivel o pantalla donde se encuentra.
+    * id_jugador (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único.
+    * nombre (TEXT): Nombre o apodo del jugador.
+    * vida_actual (INTEGER): Cantidad de puntos de salud restantes.
+    * posicion_x (REAL): Coordenada X del personaje en el mapa al guardar.
+    * posicion_y (REAL): Coordenada Y del personaje en el mapa al guardar.
+    * nivel_actual (INTEGER): Nivel o pantalla donde se encuentra.
 
-* **Tabla `Partida` (Checkpoints / Progreso)**
+* **Tabla Partida (Checkpoints / Progreso)**
   * **Propósito:** Registrar el estado del progreso narrativo y tiempo de juego.
   * **Campos:**
-    * `id_partida` (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único de la partida.
-    * `id_jugador` (INTEGER, FOREIGN KEY): Referencia al jugador.
-    * `checkpoint_id` (INTEGER): Último punto de control alcanzado.
-    * `tiempo_jugado` (INTEGER): Tiempo acumulado de juego en segundos.
-    * `fecha_guardado` (TEXT / DATETIME): Estampa de tiempo del último guardado.
+    * id_partida (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único de la partida.
+    * id_jugador (INTEGER, FOREIGN KEY): Referencia al jugador.
+    * checkpoint_id (INTEGER): Último punto de control alcanzado.
+    * tiempo_jugado (INTEGER): Tiempo acumulado de juego en segundos.
+    * fecha_guardado (TEXT / DATETIME): Estampa de tiempo del último guardado.
 
-* **Tabla `Inventario`**
+* **Tabla Inventario**
   * **Propósito:** Registrar los objetos y pistas recolectados.
   * **Campos:**
-    * `id_item` (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único del registro.
-    * `id_jugador` (INTEGER, FOREIGN KEY): Referencia al jugador.
-    * `nombre_item` (TEXT): Nombre del objeto (ej. "Llave", "Pista 1").
-    * `cantidad` (INTEGER): Cantidad disponible del objeto.
+    * id_item (INTEGER, PRIMARY KEY, AUTOINCREMENT): Identificador único del registro.
+    * id_jugador (INTEGER, FOREIGN KEY): Referencia al jugador.
+    * nombre_item (TEXT): Nombre del objeto (ej. "Llave", "Pista 1").
+    * cantidad (INTEGER): Cantidad disponible del objeto.
 
 
 #### B. Operaciones Principales de la Base de Datos (Sentencias SQL)
@@ -212,7 +215,7 @@ La integración mediante la API **JDBC** ejecutará las siguientes operaciones p
    * Ejecución de sentencias `CREATE TABLE IF NOT EXISTS` al iniciar el juego si la base de datos local no existe.
 
 2. **Guardar Progreso (Checkpoint / Actualización):**
-   * Actualización de posición, salud y nivel del jugador mediante `INSERT` / `UPDATE`:
+   * Actualización de posición, salud y nivel del jugador mediante INSERT / UPDATE:
      sql
      UPDATE Jugador 
      SET posicion_x = ?, posicion_y = ?, vida_actual = ?, nivel_actual = ? 
@@ -225,7 +228,7 @@ La integración mediante la API **JDBC** ejecutará las siguientes operaciones p
      
 
 3. **Cargar Partida (Lectura de Datos):**
-   * Consulta mediante `SELECT` con `JOIN` para recuperar el estado del personaje, checkpoint y su inventario al reanudar el juego:
+   * Consulta mediante SELECT con JOIN para recuperar el estado del personaje, checkpoint y su inventario al reanudar el juego:
      sql
      SELECT j.nombre, j.vida_actual, j.posicion_x, j.posicion_y, p.checkpoint_id 
      FROM Jugador j 
@@ -234,7 +237,7 @@ La integración mediante la API **JDBC** ejecutará las siguientes operaciones p
     
 
 4. **Eliminar / Reiniciar Partida:**
-   * Ejecución de sentencias `DELETE` para limpiar los registros de una partida si el jugador decide reiniciar la aventura desde cero.
+   * Ejecución de sentencias DELETE para limpiar los registros de una partida si el jugador decide reiniciar la aventura desde cero.
 
 Desarrollo narrativo:
 * Mapeo de la trama, pistas obligatorias y eventos de tensión inspirados en Corpse Party.
