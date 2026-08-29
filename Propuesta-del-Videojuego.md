@@ -212,16 +212,18 @@ Para garantizar que el jugador no pierda su progreso al cerrar el juego, la info
 La integración mediante la API **JDBC** ejecutará las siguientes operaciones principales:
 
 1. **Creación e Inicialización:**
-   * Ejecución de sentencias `CREATE TABLE IF NOT EXISTS` al iniciar el juego si la base de datos local no existe.
+   * Ejecución de sentencias CREATE TABLE IF NOT EXISTS al iniciar el juego si la base de datos local no existe.
 
 2. **Guardar Progreso (Checkpoint / Actualización):**
    * Actualización de posición, salud y nivel del jugador mediante INSERT / UPDATE:
+
      sql
      UPDATE Jugador 
      SET posicion_x = ?, posicion_y = ?, vida_actual = ?, nivel_actual = ? 
      WHERE id_jugador = ?;
      
    * Guardado de objetos e inventario:
+
      sql
      INSERT INTO Inventario (id_jugador, nombre_item, cantidad) 
      VALUES (?, ?, ?);
