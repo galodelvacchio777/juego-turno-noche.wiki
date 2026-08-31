@@ -175,7 +175,7 @@ Base de datos:
 
 Para garantizar que el jugador no pierda su progreso al cerrar el juego, la información de las partidas se gestionará mediante una base de datos relacional local en lugar de archivos de texto simple.
 
-**Nota de integración:** SQLite y el controlador JDBC están previstos para la persistencia local de datos y se integrarán formalmente en el archivo de configuración `build.gradle` durante la etapa correspondiente del desarrollo. La base de datos funcionará de forma completamente local y embebida dentro de la aplicación (no requiere internet ni servidores externos).
+**Nota de integración:** SQLite y el controlador JDBC están previstos para la persistencia local de datos y se integrarán formalmente en el archivo de configuración build.gradle durante la etapa correspondiente del desarrollo. La base de datos funcionará de forma completamente local y embebida dentro de la aplicación (no requiere internet ni servidores externos).
 
 #### A. Estructura de Tablas y Datos Almacenados
 
